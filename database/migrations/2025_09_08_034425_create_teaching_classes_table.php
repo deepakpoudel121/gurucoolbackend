@@ -19,6 +19,11 @@ return new class extends Migration
             $table->enum('mode', ['online', 'in-person'])->default('online');
             $table->decimal('price', 8, 2);
             $table->timestamps();
+            $table->integer('duration'); // in minutes
+            $table->integer('max_students')->default(1);
+            $table->enum('skill_level', ['Beginner', 'Intermediate', 'Advanced', 'All Levels'])->default('All Levels');
+            $table->string('category');
+            $table->boolean('is_active')->default(true);
         });
     }
 

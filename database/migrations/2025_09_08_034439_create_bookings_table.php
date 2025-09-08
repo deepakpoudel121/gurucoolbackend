@@ -17,7 +17,9 @@ return new class extends Migration
             $table->unsignedBigInteger('student_id');
             $table->enum('status', ['pending', 'confirmed', 'cancelled'])->default('pending');
             $table->timestamps();
-
+            $table->dateTime('booking_date');
+            $table->text('notes')->nullable();
+            
             $table->foreign('class_id')->references('id')->on('teaching_classes')->onDelete('cascade');
             $table->foreign('student_id')->references('id')->on('users')->onDelete('cascade');
         });
