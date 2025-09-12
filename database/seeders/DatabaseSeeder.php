@@ -12,10 +12,11 @@ class DatabaseSeeder extends Seeder
         $this->command->info('Seeding users...');
 
         // ✅ Create teachers
-        User::factory()->teacher()->count(5)->create();
+        User::factory()->teacher()->count(20)->create();
 
         // ✅ Create students
         User::factory()->student()->count(15)->create();
+        //seed location
 
         $this->command->info('Seeding classes...');
         $this->call([
