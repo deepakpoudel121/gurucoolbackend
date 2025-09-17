@@ -12,7 +12,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('bookings', function (Blueprint $table) {
-            $table->id();
             $table->unsignedBigInteger('class_id');
             $table->unsignedBigInteger('student_id');
             $table->enum('status', ['pending', 'confirmed', 'cancelled'])->default('pending');
