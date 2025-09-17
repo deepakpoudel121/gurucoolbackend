@@ -30,7 +30,18 @@ class BookingController extends Controller
      */
     public function store(StoreBookingRequest $request)
     {
-        //
+         $validated = $request->validate([
+            'student_id' => 'required|exists:users,id',
+            'class_id'   => 'required|exists:teaching_classes,id',
+            'booking_date' => 'required|date',
+        ]);
+
+        $booking = Booking::create($validated);
+
+        return response()->json([
+            'message' => 'Booking created successfully',
+            'booking' => $booking
+        ], 201);
     }
 
     /**
