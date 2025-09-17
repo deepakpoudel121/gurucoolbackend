@@ -6,6 +6,8 @@ use App\Models\Booking;
 use App\Http\Requests\StoreBookingRequest;
 use App\Http\Requests\UpdateBookingRequest;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class BookingController extends Controller
 {
@@ -28,15 +30,25 @@ class BookingController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreBookingRequest $request)
+    public function store(Request $request)
     {
-         $validated = $request->validate([
+         $validator = Validator::make($request->all(), [
             'student_id' => 'required|exists:users,id',
             'class_id'   => 'required|exists:teaching_classes,id',
             'booking_date' => 'required|date',
         ]);
 
-        $booking = Booking::create($validated);
+        if ($validator->fails()) {
+            dd('Validation errors:', $validator->errors()->all());
+        }
+
+        
+        $booking = Booking::create([
+            'student_id'=>$request->student_id,
+            'class_id'=>$request->class_id,
+            'booking_date'=>$request->booking_date
+
+        ]);
 
         return response()->json([
             'message' => 'Booking created successfully',
