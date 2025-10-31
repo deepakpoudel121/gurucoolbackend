@@ -13,6 +13,8 @@ class User extends Authenticatable
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable, HasApiTokens; 
 
+    protected $keyType = 'string'; 
+    public $incrementing = false; 
     /**
      * The attributes that are mass assignable.
      *
@@ -57,4 +59,11 @@ class User extends Authenticatable
     {
         return $this->hasMany(Booking::class, 'student_id');
     }
+
+    public function tutor()
+    {
+        return $this->hasMany(Tutors::class);
+    }
+
+    
 }

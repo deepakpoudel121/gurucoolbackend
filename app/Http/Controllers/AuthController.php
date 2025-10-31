@@ -13,7 +13,7 @@ class AuthController extends Controller
     /**
      * Register a new user
      */
-   public function register(Request $request)
+public function register(Request $request)
 {
     try {
         $validator = Validator::make($request->all(), [
@@ -24,7 +24,9 @@ class AuthController extends Controller
         ]);
 
         if ($validator->fails()) {
-            dd('Validation errors:', $validator->errors()->all());
+            return response()->json([
+                'error' => $validator->errors()
+            ], 422);
         }
 
         $user = User::create([
@@ -34,6 +36,7 @@ class AuthController extends Controller
             'role' => $request->role ?? 'student'
         ]);
 
+        // Correct Passport token creation
         $token = $user->createToken('TutorApp')->accessToken;
 
         return response()->json([
@@ -44,21 +47,19 @@ class AuthController extends Controller
         ], 201);
 
     } catch (\Exception $e) {
-        
-        dd(
-            'Error Message:', $e->getMessage(),
-           
-        );
+        return response()->json([
+            'error' => 'Registration failed',
+            'message' => $e->getMessage()
+        ], 500);
     }
 }
 
-    /**
-     * Login user and create token
-     */
-    public function login(Request $request)
-    {
-        
-        try{
+/**
+ * Login user and create token
+ */
+public function login(Request $request)
+{
+    try {
         $validator = Validator::make($request->all(), [
             'email' => 'required|email',
             'password' => 'required'
@@ -86,14 +87,14 @@ class AuthController extends Controller
         return response()->json([
             'error' => 'Invalid credentials'
         ], 401);
-         } catch (\Exception $e) {
         
-        dd(
-            'Error Message:', $e->getMessage(),
-           
-        );
+    } catch (\Exception $e) {
+        return response()->json([
+            'error' => 'Login failed',
+            'message' => $e->getMessage()
+        ], 500);
     }
-    }
+}
 
     /**
      * Get authenticated user details

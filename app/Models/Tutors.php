@@ -4,10 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasUuid;
 
-class Tutor extends Model
+
+class Tutors extends Model
 {
-    use HasFactory;
+    use HasFactory, HasUuid;
 
     protected $keyType = 'string';
     public $incrementing = false;
@@ -33,19 +35,10 @@ class Tutor extends Model
         'total_sessions' => 'integer',
     ];
 
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
+   public function user()
+{
+    return $this->belongsTo(User::class, 'user_id', 'id');
+}
 
-    protected static function boot()
-    {
-        parent::boot();
-
-        static::creating(function ($model) {
-            if (empty($model->id)) {
-                $model->id = (string) \Illuminate\Support\Str::uuid();
-            }
-        });
-    }
+    
 }

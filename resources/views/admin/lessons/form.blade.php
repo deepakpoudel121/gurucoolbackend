@@ -31,7 +31,7 @@
     {{-- Video URL --}}
     <div class="col-md-6 mb-3">
         <label class="form-label">Video URL</label>
-        <input type="url" name="video_url" class="form-control border px-3"
+        <input type="text" name="video_url" class="form-control border px-3"
                value="{{ old('video_url', $lesson->video_url ?? '') }}">
         @error('video_url')
         <small class="text-danger">{{ $message }}</small>

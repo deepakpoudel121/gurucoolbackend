@@ -9,7 +9,7 @@
             @foreach($users as $user)
             <option value="{{ $user->id }}"
                 {{ old('user_id', $tutor->user_id ?? '') == $user->id ? 'selected' : '' }}>
-                {{ $user->name }} ({{ $user->email }})
+              {{ $user->name }} ({{ $user->email }})
             </option>
             @endforeach
         </select>

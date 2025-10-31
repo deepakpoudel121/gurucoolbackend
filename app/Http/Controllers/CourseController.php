@@ -35,7 +35,7 @@ class CourseController extends Controller
             'thumbnail_url' => 'nullable|url',
             'preview_video_url' => 'nullable|url',
             'duration_hours' => 'nullable|integer|min:0',
-            'is_published' => 'boolean',
+            'is_published' => 'nullable',
         ]);
 
         $validated['is_published'] = $request->has('is_published');
@@ -50,7 +50,7 @@ class CourseController extends Controller
 
     public function edit(Course $course)
     {
-        $categories = Category::all();
+        $categories = Categories::all();
         $instructors = User::where('role', 'instructor')->get();
         return view('admin.courses.edit', compact('course', 'categories', 'instructors'));
     }
@@ -68,7 +68,7 @@ class CourseController extends Controller
             'thumbnail_url' => 'nullable|url',
             'preview_video_url' => 'nullable|url',
             'duration_hours' => 'nullable|integer|min:0',
-            'is_published' => 'boolean',
+            'is_published' => 'nullable',
         ]);
 
         $validated['is_published'] = $request->has('is_published');

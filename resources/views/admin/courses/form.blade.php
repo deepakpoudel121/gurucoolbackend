@@ -9,7 +9,7 @@
             @foreach($instructors as $instructor)
                 <option value="{{ $instructor->id }}"
                     {{ old('instructor_id', $course->instructor_id ?? '') == $instructor->id ? 'selected' : '' }}>
-                    {{ $instructor->name }}
+                    {{ $instructor->first_name }} {{$instructor->last_name}}
                 </option>
             @endforeach
         </select>

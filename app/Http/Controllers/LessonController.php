@@ -22,16 +22,17 @@ class LessonController extends Controller
 
     public function store(Request $request)
     {
+       
         $validated = $request->validate([
             'course_id' => 'required|exists:courses,id',
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'video_url' => 'nullable|url',
+            'video_url' => 'nullable',
             'duration_minutes' => 'nullable|integer',
             'order_index' => 'nullable|integer',
             'lesson_type' => 'required|in:video,quiz,assignment,reading',
             'content' => 'nullable|string',
-            'is_preview' => 'nullable|boolean',
+            'is_preview' => 'nullable',
         ]);
 
         $validated['is_preview'] = $request->has('is_preview');
@@ -53,12 +54,12 @@ class LessonController extends Controller
             'course_id' => 'required|exists:courses,id',
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
-            'video_url' => 'nullable|url',
+            'video_url' => 'nullable',
             'duration_minutes' => 'nullable|integer',
             'order_index' => 'nullable|integer',
             'lesson_type' => 'required|in:video,quiz,assignment,reading',
             'content' => 'nullable|string',
-            'is_preview' => 'nullable|boolean',
+            'is_preview' => 'nullable',
         ]);
 
         $validated['is_preview'] = $request->has('is_preview');

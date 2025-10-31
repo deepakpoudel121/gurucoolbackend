@@ -2,26 +2,28 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Tutor;
+use App\Models\Tutors;
 use App\Models\User;
 use Illuminate\Http\Request;
 
-class TutorController extends Controller
+class TutorsController extends Controller
 {
     public function index()
     {
-        $tutors = Tutor::with('user')->paginate(15);
+        $tutors = Tutors::with('user')->paginate(15);
         return view('admin.tutors.index', compact('tutors'));
     }
 
     public function create()
     {
         $users = User::whereDoesntHave('tutor')->get();
+       
         return view('admin.tutors.create', compact('users'));
     }
 
     public function store(Request $request)
     {
+      
         $validated = $request->validate([
             'user_id' => 'required|exists:users,id|unique:tutors,user_id',
             'bio' => 'nullable|string',
@@ -34,25 +36,25 @@ class TutorController extends Controller
             'total_sessions' => 'nullable|integer|min:0',
         ]);
 
-        Tutor::create($validated);
+        Tutors::create($validated);
 
         return redirect()->route('tutors.index')
             ->with('success', 'Tutor created successfully.');
     }
 
-    public function show(Tutor $tutor)
+    public function show(Tutors $tutor)
     {
         $tutor->load('user');
         return view('admin.tutors.show', compact('tutor'));
     }
 
-    public function edit(Tutor $tutor)
+    public function edit(Tutors $tutor)
     {
         $users = User::all();
         return view('admin.tutors.edit', compact('tutor', 'users'));
     }
 
-    public function update(Request $request, Tutor $tutor)
+    public function update(Request $request, Tutors $tutor)
     {
         $validated = $request->validate([
             'user_id' => 'required|exists:users,id|unique:tutors,user_id,' . $tutor->id,
@@ -72,7 +74,7 @@ class TutorController extends Controller
             ->with('success', 'Tutor updated successfully.');
     }
 
-    public function destroy(Tutor $tutor)
+    public function destroy(Tutors $tutor)
     {
         $tutor->delete();
 

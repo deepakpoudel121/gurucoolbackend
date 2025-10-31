@@ -6,5 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Enrollments extends Model
 {
+     use HasUuid;
     //
 }

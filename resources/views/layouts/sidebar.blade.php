@@ -32,10 +32,24 @@
                   </a>
               </li>
 
-               <li class="nav-item">
+              <li class="nav-item">
                   <a class="nav-link text-dark" href="{{route('lessons.index')}}">
                       <i class="material-symbols-rounded opacity-5">table_view</i>
                       <span class="nav-link-text ms-1">Lessons</span>
+                  </a>
+              </li>
+              <li class="nav-item">
+                  <a class="nav-link text-dark" href="{{route('tutors.index')}}">
+                      <i class="material-symbols-rounded opacity-5">table_view</i>
+                      <span class="nav-link-text ms-1">Tutors</span>
+                  </a>
+                  
+              </li>
+
+               <li class="nav-item">
+                  <a class="nav-link text-dark" href="{{route('tutorsbookinginquiry.index')}}">
+                      <i class="material-symbols-rounded opacity-5">table_view</i>
+                      <span class="nav-link-text ms-1">Tutors Enquiries</span>
                   </a>
               </li>
               <!-- <li class="nav-item">
@@ -85,7 +99,7 @@
               </li> -->
           </ul>
       </div>
-      <div class="sidenav-footer position-absolute w-100 bottom-0 ">
+      <!-- <div class="sidenav-footer position-absolute w-100 bottom-0 ">
           <div class="mx-3">
               <a class="btn btn-outline-dark mt-4 w-100"
                   href="https://www.creative-tim.com/learning-lab/bootstrap/overview/material-dashboard?ref=sidebarfree"
@@ -94,7 +108,7 @@
                   href="https://www.creative-tim.com/product/material-dashboard-pro?ref=sidebarfree"
                   type="button">Upgrade to pro</a>
           </div>
-      </div>
+      </div> -->
   </aside>
   <main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg ">
       <!-- Navbar -->

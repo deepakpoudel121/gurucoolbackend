@@ -2,66 +2,82 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Reviews;
-use App\Http\Requests\StoreReviewsRequest;
-use App\Http\Requests\UpdateReviewsRequest;
-use App\Http\Controllers\Controller;
+use App\Models\Review;
+use Illuminate\Http\Request;
 
 class ReviewsController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        return Reviews::all();
+        $reviews = Review::orderBy('created_at', 'desc')->paginate(15);
+        return view('admin.reviews.index', compact('reviews'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        return view('admin.reviews.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StoreReviewsRequest $request)
+    public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'designation' => 'required|string|max:255',
+            'rating' => 'required|integer|min:1|max:5',
+            'description' => 'required|string',
+            'user_type' => 'required|string',
+            'status' => 'nullable|integer|in:0,1',
+        ]);
+
+        Review::create($validated);
+
+        return redirect()->route('reviews.index')
+            ->with('success', 'Review created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Reviews $reviews)
+    public function show(Review $review)
     {
-        //
+        return view('admin.reviews.show', compact('review'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Reviews $reviews)
+    public function edit(Review $review)
     {
-        //
+        return view('admin.reviews.edit', compact('review'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdateReviewsRequest $request, Reviews $reviews)
+    public function update(Request $request, Review $review)
     {
-        //
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'designation' => 'required|string|max:255',
+            'rating' => 'required|integer|min:1|max:5',
+            'description' => 'required|string',
+            'user_type' => 'required|string',
+            'status' => 'nullable|integer|in:0,1',
+        ]);
+
+        $review->update($validated);
+
+        return redirect()->route('reviews.index')
+            ->with('success', 'Review updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Reviews $reviews)
+    public function destroy(Review $review)
     {
-        //
+        $review->delete();
+
+        return redirect()->route('reviews.index')
+            ->with('success', 'Review deleted successfully.');
+    }
+
+    // Optional: Toggle status method
+    public function toggleStatus(Review $review)
+    {
+        $review->update([
+            'status' => $review->status === 1 ? 0 : 1
+        ]);
+
+        return redirect()->route('reviews.index')
+            ->with('success', 'Review status updated successfully.');
     }
 }

@@ -8,7 +8,7 @@
             <h6 class="text-white mb-0">Add New Lesson</h6>
         </div>
         <div class="card-body">
-            <form action="{{ route('courses.store') }}" method="POST">
+            <form action="{{ route('lessons.store') }}" method="POST">
                 @include('admin.lessons.form', ['buttonText' => 'Create Course'])
             </form>
         </div>

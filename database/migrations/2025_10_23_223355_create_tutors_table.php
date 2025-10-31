@@ -10,8 +10,8 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up()
-    {
-          if (!Schema::hasTable('tutors')) {
+    {                                                                                                                                                                    
+        if (!Schema::hasTable('tutors')) {
         Schema::create('tutors', function (Blueprint $table) {
             $table->uuid('id')->primary();
             $table->uuid('user_id')->unique();
